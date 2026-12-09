@@ -373,6 +373,48 @@
 }
 
 /* ============================================================================
+ * CLASE DE UTILIDAD — SLIDE CENTRADO (portadas)
+ * ============================================================================
+ * Uso: envuelve el contenido de la slide con el contenedor `::: slide-centered`.
+ * Ejemplo en markdown:
+ *
+ *   ::: slide-centered
+ *   # Mi Título
+ *   :::
+ *
+ * El contenedor markdown-it genera un <div class="slide-centered"> alrededor
+ * del contenido. La clase se aplica a ese wrapper, no al .slide directamente.
+ * Solo tiene efecto en slides sin imagen (no-image).
+ */
+
+.slide-centered {
+  text-align: center;
+  width: 100%;
+}
+
+/* Cuando el slide contiene un wrapper .slide-centered, centrar todo */
+.slide:has(.slide-centered) {
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+/* El header y el grid se agrupan visualmente en el centro */
+.slide:has(.slide-centered) header {
+  margin: 0 0 var(--custom-space-6) 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.slide:has(.slide-centered) .slide-grid.no-image {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  /* No crecer: dejar que flexbox centre el conjunto header+grid */
+  flex: 0 0 auto;
+}
+
+/* ============================================================================
  * RESPONSIVE
  * ============================================================================ */
 
@@ -610,6 +652,32 @@
 /* En el lightbox, el .slide tiene padding propio — también anularlo */
 .slides-img-page .slide-lightbox-content .slide {
   padding: 0 !important;
+}
+
+/* ============================================================================
+ * LIGHTBOX — Slide centrado (slide-centered)
+ * ============================================================================
+ * El lightbox renderiza el slide con v-html fuera del contexto de página,
+ * por lo que :has() no se resuelve igual. Reglas específicas con mayor
+ * especificidad para el contexto .slide-lightbox-content.
+ */
+.slide-lightbox-content .slide:has(.slide-centered) {
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+.slide-lightbox-content .slide:has(.slide-centered) header {
+  margin: 0 0 var(--custom-space-6) 0 !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.slide-lightbox-content .slide:has(.slide-centered) .slide-grid.no-image {
+  align-content: center !important;
+  justify-items: center !important;
+  text-align: center !important;
+  flex: 0 0 auto !important;
 }
 
 /* ============================================================================

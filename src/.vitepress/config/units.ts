@@ -89,6 +89,26 @@ const s3Sidebar: DefaultTheme.SidebarItem[] = [
   },
 ]
 
+// ── Sesión 4 · Requisitos. Historias de usuario ────────────────────────────
+const s4Items: DefaultTheme.SidebarItem[] = [
+  { text: 'Inicio', link: '/contenidos/' },
+  { text: '1. Requisitos', link: '/contenidos/capitulo-1-requisitos' },
+  { text: '2. Historias de usuario', link: '/contenidos/capitulo-2-historias-usuario' },
+  { text: '3. Criterios de aceptación', link: '/contenidos/capitulo-3-criterios-aceptacion' },
+  { text: '4. Estimación', link: '/contenidos/capitulo-4-estimacion' },
+  { text: '5. INVEST', link: '/contenidos/capitulo-5-invest' },
+  { text: '6. Priorización', link: '/contenidos/capitulo-6-priorizacion' },
+  { text: '7. Casos de uso vs. historias', link: '/contenidos/capitulo-7-casos-vs-historias' },
+]
+
+const s4Sidebar: DefaultTheme.SidebarItem[] = [
+  {
+    text: 'Requisitos. Historias de usuario',
+    collapsed: false,
+    items: s4Items,
+  },
+]
+
 // ── Desplegable de sesiones del navbar global ──────────────────────────────
 // Al añadir una sesión nueva, añade aquí su línea.
 const sessionsNav: DefaultTheme.NavItem = {
@@ -97,6 +117,7 @@ const sessionsNav: DefaultTheme.NavItem = {
     { text: 'S1 — Fundamentos del Project Management', link: '/s1/contenidos/' },
     { text: 'S2 — Comunicación verbal y no verbal',     link: '/s2/contenidos/' },
     { text: 'S3 — Metodologías Ágiles. Scrum',          link: '/s3/contenidos/' },
+    { text: 'S4 — Requisitos. Historias de usuario',    link: '/s4/contenidos/' },
   ],
 }
 
@@ -173,6 +194,17 @@ export const UNITS: Record<string, UnitConfig> = {
     icon: '🏃',
     navbar: [{ text: '🏠 Guía Didáctica', link: '/' }],
     sidebar: s3Sidebar
+  },
+
+  S4: {
+    id: 'S4',
+    code: 's4',         // → archivos en src/s4/
+    title: 'Sesión 4',
+    fullTitle: 'Sesión 4 · Requisitos. Historias de usuario',
+    siteTitle: 'Proyecto </br>intermodular I',
+    icon: '📝',
+    navbar: [{ text: '🏠 Guía Didáctica', link: '/' }],
+    sidebar: s4Sidebar
   },
 
 }

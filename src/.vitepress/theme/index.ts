@@ -7,6 +7,7 @@ import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client'
 import customEnhanceApp from './enhanceApp'
 import { initializeHeaderScrollController } from './js/headerScrollController'
 import { initLightbox } from './utils/lightboxManager'
+import { initializeAsideActivo } from './utils/asideActivo'
 import SlidesViewer from './components/SlidesViewer.vue'
 import SlidesLayout from './components/SlidesLayout.vue'
 import SidebarLogos from './components/SidebarLogos.vue'
@@ -25,6 +26,7 @@ import './css/ejercicios.css'
 import './css/slides.css'
 import './css/ejer_imgs.css'
 import './css/lightbox.css'
+import './css/programacion.css'
 
 // Importar componentes de slides y contenido
 import SlideBase from './components/SlideBase.vue'
@@ -180,6 +182,7 @@ export default {
       const initAll = () => {
         try {
           initializeHeaderScrollController();
+          initializeAsideActivo();
           initMermaid();
           // Inicializar lightbox con un pequeño delay para asegurar que el DOM esté listo
           setTimeout(() => {
